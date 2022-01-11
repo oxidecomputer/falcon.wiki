@@ -1,3 +1,23 @@
+## Overview
+
+Falcon is a Rust API for creating network topologies composed of VMs on illumos. Virtual machines are created using [Propolis](https://github.com/oxidecomputer/propolis). Networks between virtual machines are created using a combination of simnet and veth virtual network devices.
+
+Falcon keeps all of the state needed to manage a topology in a local folder called `.falcon` that is created when a topology is launched and deleted when a topology is destroyed. There is no global state that Falcon explicitly tracks. There is however implicit global state, such a network interfaces created by Falcon and Propolis processes. Because of this, falcon topologies running on the same host must have distinct names to avoid network interface name collisions.
+
+This Wiki is a reference for the feature set Falcon exposes for managing and interacting with network system topologies. For a quick start introduction see the [quick stat section of the README](https://github.com/oxidecomputer/falcon/tree/on-propolis#quickstart).
+
+## VM serial console access
+
+To attach to the serial console of a node called `violin`
+
+```
+$topo serial violin
+```
+
+This will attach your current console's `stdin`/`stdout` to the serial console of the `violin` VM. Initially, there will be no output, tap the enter key a few times to reveal the VM's terminal prompt.
+
+**To leave a serial session use `ctl-q`.**
+
 ## P9 file system mounts
 
 Falcon supports mounting files from the host into guest VMs. **Currently, mounts are read-only; writes from the guest back to the host are not supported.**
