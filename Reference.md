@@ -12,7 +12,7 @@ When a topology is built, a CLI program is produced for managing that topology. 
 
 To attach to the serial console of a node called `violin`
 
-```
+```shell
 $topo serial violin
 ```
 
@@ -34,7 +34,7 @@ This example will create a P9 filesystem device on the `violin` VM that provides
 ### Helios guests
 
 Helios does not yet have p9fs filesystem support. However, a helios guest can access these files as follows.
-```
+```shell
 mkdir /opt/cargo-bay
 cd /opt/cargo-bay
 p9kp pull
@@ -44,6 +44,6 @@ Which will run a user-space program that pulls the mounted files to the `/opt/ca
 ### Linux guests
 
 To mount the filesystem in Linux
-```
+```shell
 mount -t 9p -o ro /opt/cargo-bay /opt/cargo-bay
 ```
