@@ -4,7 +4,7 @@ Falcon is a Rust API for creating network topologies composed of VMs on illumos.
 
 Falcon keeps all of the state needed to manage a topology in a local folder called `.falcon` that is created when a topology is launched and deleted when a topology is destroyed. There is no global state that Falcon explicitly tracks. There is however implicit global state, such a network interfaces created by Falcon and Propolis processes. Because of this, falcon topologies running on the same host must have distinct names to avoid network interface name collisions.
 
-This Wiki is a reference for the feature set Falcon exposes for managing and interacting with network system topologies. For a quick start introduction see the [quick start section of the README](https://github.com/oxidecomputer/falcon/tree/on-propolis#quickstart).
+This Wiki is a reference for the feature set Falcon exposes for managing and interacting with network system topologies. For a quick start introduction see the [quick start section of the README](https://github.com/oxidecomputer/falcon/tree/main#quickstart).
 
 When a topology is built, a CLI program is produced for managing that topology. The name of the program executable depends on your `cargo` configuration. **In this wiki, we'll refer to the generated topology management executable as `$topo`.**
 
@@ -61,7 +61,7 @@ Falcon comes with two base images
 - `Helios-1.0`
 - `Debian-11.0`
 
-These are pre-built images that are installed by the [setup-base-images.sh](https://github.com/oxidecomputer/falcon/blob/on-propolis/setup-base-images.sh) script. If you need an entirely new base image that is not derived from either of these you can [make your own base image](#make-your-own-base-images). If you want to save the state of a VM in one of your active topologies as a new base image, you can [snapshot](#vm-snapshotting) that image.
+These are pre-built images that are installed by the [setup-base-images.sh](https://github.com/oxidecomputer/falcon/blob/main/setup-base-images.sh) script. If you need an entirely new base image that is not derived from either of these you can [make your own base image](#make-your-own-base-images). If you want to save the state of a VM in one of your active topologies as a new base image, you can [snapshot](#vm-snapshotting) that image.
 
 ### Make your own base images
 
