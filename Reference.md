@@ -6,6 +6,8 @@ Falcon keeps all of the state needed to manage a topology in a local folder call
 
 This Wiki is a reference for the feature set Falcon exposes for managing and interacting with network system topologies. For a quick start introduction see the [quick stat section of the README](https://github.com/oxidecomputer/falcon/tree/on-propolis#quickstart).
 
+When a topology is built, a CLI program is produced for managing that topology. The name of the program executable depends on your `cargo` configuration. **In this wiki, we'll refer to the generated topology management executable as `$topo`.**
+
 ## VM serial console access
 
 To attach to the serial console of a node called `violin`
