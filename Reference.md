@@ -103,3 +103,15 @@ each of which has a corresponding snapshot
 When a VM is launched its base image snapshot is cloned to `rpool/images/falcon/topo/<topology_name>/<node_name>`. When a topology is destroyed `rpool/images/falcon/topo/<topology_name>` is recursively destroyed.
 
 When a VM snapshot is taken. First a ZFS snapshot is made of the node's base image clone. Then that snapshot is cloned to a new base image with the user provided name. Then the new base clone is promoted to decouple it from the active VM image. Finally a base snapshot is created for the new base image.
+
+## External links
+
+In addition to creating links between nodes, you can also create a link that attaches directly to a link on the host system. This is done through the `ext_link` method of a deployment runner. The code below will create an interface on the node `violin` that is connected to the interface `igb0` on the host system.
+
+```Rust
+let mut d = Runner::new("solo");
+let violin = d.node("violin", "helios-1.0", 4, gb(4));
+d.ext_link("igb0", violin);
+```
+
+You can create multiple external links per node if needed.. Interfaces appear on guests in the order they are created in the topology code.
