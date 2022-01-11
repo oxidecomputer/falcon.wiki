@@ -4,7 +4,7 @@ Falcon is a Rust API for creating network topologies composed of VMs on illumos.
 
 Falcon keeps all of the state needed to manage a topology in a local folder called `.falcon` that is created when a topology is launched and deleted when a topology is destroyed. There is no global state that Falcon explicitly tracks. There is however implicit global state, such a network interfaces created by Falcon and Propolis processes. Because of this, falcon topologies running on the same host must have distinct names to avoid network interface name collisions.
 
-This Wiki is a reference for the feature set Falcon exposes for managing and interacting with network system topologies. For a quick start introduction see the [quick stat section of the README](https://github.com/oxidecomputer/falcon/tree/on-propolis#quickstart).
+This Wiki is a reference for the feature set Falcon exposes for managing and interacting with network system topologies. For a quick start introduction see the [quick start section of the README](https://github.com/oxidecomputer/falcon/tree/on-propolis#quickstart).
 
 When a topology is built, a CLI program is produced for managing that topology. The name of the program executable depends on your `cargo` configuration. **In this wiki, we'll refer to the generated topology management executable as `$topo`.**
 
