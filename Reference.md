@@ -47,3 +47,9 @@ To mount the filesystem in Linux
 ```shell
 mount -t 9p -o ro /opt/cargo-bay /opt/cargo-bay
 ```
+
+## Starting and stopping VMs
+
+Starting and stopping virtual machines amounts to starting and stopping the associated hypervisor instance. Falcon provides two commands `hyperstart` and `hyperstop` that will start and stop VMs. These commands can also be used to recover from unexpected events such as a power loss on your workstation. Hyperstop is also a good way to stop a topology if you don't want it taking up CPU and memory resources, but want to pick back up with it later right where you left off.
+
+Both commands take a VM name by default, but also come with an `--all` switch to act over an entire topology.
