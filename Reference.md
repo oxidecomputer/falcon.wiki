@@ -54,7 +54,7 @@ Starting and stopping virtual machines amounts to starting and stopping the asso
 
 Both commands take a VM name by default, but also come with an `--all` switch to act over an entire topology.
 
-## Virtual machine image management
+## Image management
 
 Falcon comes with two base images
 
@@ -88,3 +88,18 @@ $topo snapshot violin helios-dev
 ```
 
 It is recommended to [hyperstop](#starting-and-stopping-vms) a node before imaging it. Snapshotting an underlying ZFS volume from a running node may produce unexpected results.
+
+### Behind the scenes
+
+VM images are simply ZFS volumes. Base images are stored as
+```
+/rpool/falcon/img/<name>
+```
+each of which has a corresponding snapshot
+```
+/rpool/falcon/img/<name>@base
+```
+
+When a VM is launched it's base image snapshot is cloned to `rpool/images/falcon/topo/<topology_name>/<node_name>`. When a topology is destroyed `rpool/images/falcon/topo/<topology_name>` is recursively destroyed.
+
+When a VM snapshot is taken. First a ZFS snapshot is made of the node's base image clone. Then that snapshot is cloned to a new base image with the user provided name. Then the new base clone is promoted to decouple it from the active VM image. Finally a base snapshot is created for the new base image.
