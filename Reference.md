@@ -53,3 +53,38 @@ mount -t 9p -o ro /opt/cargo-bay /opt/cargo-bay
 Starting and stopping virtual machines amounts to starting and stopping the associated hypervisor instance. Falcon provides two commands `hyperstart` and `hyperstop` that will start and stop VMs. These commands can also be used to recover from unexpected events such as a power loss on your workstation. Hyperstop is also a good way to stop a topology if you don't want it taking up CPU and memory resources, but want to pick back up with it later right where you left off.
 
 Both commands take a VM name by default, but also come with an `--all` switch to act over an entire topology.
+
+## Virtual machine image management
+
+Falcon comes with two base images
+
+- `Helios-1.0`
+- `Debian-11.0`
+
+These are pre-built images that are installed by the [setup-base-images.sh](https://github.com/oxidecomputer/falcon/blob/on-propolis/setup-base-images.sh) script. If you need an entirely new base image that is not derived from either of these you can [make your own base image](#make-your-own-base-images). If you want to save the state of a VM in one of your active topologies as a new base image, you can [snapshot](#vm-snapshotting) that image.
+
+### Make your own base images
+
+#### Helios
+
+The helios base image that comes with Falcon is created using the [helios-engvm image creation machinery](https://github.com/oxidecomputer/helios-engvm/tree/main/image). The source for that image is the JSON specifications with "masaka" in the title located [here](https://github.com/oxidecomputer/helios-engvm/tree/masaka/image/templates/helios). There are three important things to note about this image. If you don't need Plan 9 filesystem support for mounting files from the host into guests, you don't need to worry about the first two.
+
+- The [vio9p kernel module package install](https://github.com/oxidecomputer/helios-engvm/blob/masaka/image/templates/helios/masaka-02-image.json#L28) which comes from [this illumos branch](https://github.com/rcgoodfellow/illumos-gate/tree/masaka) which adds a bit of packaging around [JMC's virtfs kernel module work](https://github.com/jclulow/illumos-gate/tree/virtfs). The way I get this to build with helios-engvm is by adding [a local onu repo](https://github.com/oxidecomputer/helios-engvm/blob/masaka/image/templates/helios/masaka-02-image.json#L25) and running a local package depo from the helios build machinery as described in the [README here](https://github.com/oxidecomputer/helios).
+
+- The [p9kp](https://github.com/oxidecomputer/helios-engvm/blob/masaka/image/templates/helios/qemu-ttya-masaka.json#L15) program. This comes from a build of [the p9fs repository](https://github.com/oxidecomputer/p9fs). It is the program that allows a user to copy mounted files from the host from within the guest.
+
+- UEFI must be [set to true](https://github.com/oxidecomputer/helios-engvm/blob/masaka/image/templates/helios/qemu-ttya-masaka.json#L5) for your machine to be bootable in propolis.
+
+#### Linux
+
+The base Debian-11 machine that comes with Falcon is an unmodified copy of a Debian "nocloud" cloud image. This is a small UEFI bootable [Debian cloud image](https://cloud.debian.org/images/cloud/) with a password-less root login by default.
+
+### VM snapshotting
+
+The Falcon CLI comes with a `snapshot` command that can be used to create a new base image from an existing node. The following will snapshot the VM image associated with the node `violin` to a new base image called `helios-dev`. 
+
+```
+$topo snapshot violin helios-dev
+```
+
+It is recommended to [hyperstop](#starting-and-stopping-vms) a node before imaging it. Snapshotting an underlying ZFS volume from a running node may produce unexpected results.
