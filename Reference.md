@@ -114,4 +114,4 @@ let violin = d.node("violin", "helios-1.0", 4, gb(4));
 d.ext_link("igb0", violin);
 ```
 
-You can create multiple external links per node if needed.. Interfaces appear on guests in the order they are created in the topology code.
+You can create multiple external links per node if needed. Interfaces appear on guests in the order they are created in the topology code.
