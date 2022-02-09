@@ -132,3 +132,13 @@ The `sidecar_link` is in most ways just like any other link, the differences are
 - Order matters, the first argument is always the sidecar node and the second argument is always the driver node.
 
 The above example will create a special Sidecar emulation device called a `sidemux` on the `scdriver` VM that will present 10 `virtio-net` devices. When Sidecar encapsulated packets hit the `sidemux` device, it takes a look at what port the packet is destined for in the Sidecar header, deencapsulates the packet from the Sidecar header, and sends a regular Ethernet packet to the destination port. In the opposite direction, when packets egress from the driver VM to the Sidecar VM, the `sidemux` device encapsulates the packets with a Sidecar header indicating the appropriate source port.
+
+## Logging
+
+The environment variable `RUST_LOG` may be used to set the logging level of Falcon itself. This logging is what is printed to stdout when running topology commands. For example, to launch a topology with debug-level logging you would do the following:
+
+```
+$ RUST_LOG=debug pfexec $topo launch
+```
+
+The log files for the Propolis server(s) are found under the `./falcon` dir. The stdout/stderr streams are mapped to the files `./falcon/${node}.out` and `./falcon/${node}.err`, respectively.
