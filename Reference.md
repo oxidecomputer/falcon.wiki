@@ -58,7 +58,7 @@ Both commands take a VM name by default, but also come with an `--all` switch to
 
 Falcon comes with two base images
 
-- `Helios-1.0`
+- `Helios-1.3`
 - `Debian-11.0`
 
 These are pre-built images that are installed by the [setup-base-images.sh](https://github.com/oxidecomputer/falcon/blob/main/setup-base-images.sh) script. If you need an entirely new base image that is not derived from either of these you can [make your own base image](#make-your-own-base-images). If you want to save the state of a VM in one of your active topologies as a new base image, you can [snapshot](#vm-snapshotting) that image.
@@ -110,7 +110,7 @@ In addition to creating links between nodes, you can also create a link that att
 
 ```Rust
 let mut d = Runner::new("solo");
-let violin = d.node("violin", "helios-1.0", 4, gb(4));
+let violin = d.node("violin", "helios-1.3", 4, gb(4));
 d.ext_link("igb0", violin);
 ```
 
@@ -122,7 +122,7 @@ Sidecar is a disaggregated switch. The data plane is a Tofino-based platform tha
 
 ```Rust
 let sidecar = d.node("sidecar", "sidecar-1", 8, gb(8));
-let scdriver = d.node("scdriver", "helios-1.0", 4, gb(4));
+let scdriver = d.node("scdriver", "helios-1.3", 4, gb(4));
 d.sidecar_link(sidecar, scdriver, 10);
 ```
 
