@@ -118,6 +118,8 @@ You can create multiple external links per node if needed. Interfaces appear on 
 
 ## Sidecar emulation.
 
+**NOTE: this was for Tofino Simulator integration and is no longer really used as that simulator cannot handle real traffic. Use the SoftNPU setup below**
+
 Sidecar is a disaggregated switch. The data plane is a Tofino-based platform that is connected over PCIe to a compute sled in the Oxide rack. We'll refer to this PCIe-connected compute sled as the Sidecar driver. The Tofino has a "CPU port" over which packets are exchanged with its PCIe-connected host. These packets are encapsulated with a Sidecar header in place of a normal Ethernet header. In a Falcon-based development environment, the Tofino data plane is a Linux VM with the Intel Tofino simulator running on it. There is a single link that connects the CPU port of the simulator VM to its driver VM. However, there is a special annotation for this link to get it to present properly on the driver VM.
 
 ```Rust
@@ -132,6 +134,23 @@ The `sidecar_link` is in most ways just like any other link, the differences are
 - Order matters, the first argument is always the sidecar node and the second argument is always the driver node.
 
 The above example will create a special Sidecar emulation device called a `sidemux` on the `scdriver` VM that will present 10 `virtio-net` devices. When Sidecar encapsulated packets hit the `sidemux` device, it takes a look at what port the packet is destined for in the Sidecar header, deencapsulates the packet from the Sidecar header, and sends a regular Ethernet packet to the destination port. In the opposite direction, when packets egress from the driver VM to the Sidecar VM, the `sidemux` device encapsulates the packets with a Sidecar header indicating the appropriate source port.
+
+## SoftNPU
+
+Propolis server now supports a virtual switch ASIC called SoftNPU. You can create a VM with a SoftNPU ASIC in it by using the `softnpu_link` methods on a deployment runner as follows.
+
+```rust
+// Define one switch (`scrimlet`) and two gimlets (`gc1`, `gc2`).
+node!(d, scrimlet, "helios-2.0", gb(4))
+node!(d, gc1, "helios-2.0", gb(4))
+node!(d, gc2, "helios-2.0", gb(4))
+
+// Connect each gimlet to the scrimlet.
+d.softnpu_link(scrimlet, gc1, None, None)
+d.softnpu_link(scrimlet, gc2, None, None)
+```
+
+The `None` values above indicate that we don't care about the MAC addresses on either side of the link. If you do care about this, you can specify MAC addresses here.
 
 ## Logging
 
