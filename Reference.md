@@ -141,9 +141,9 @@ Propolis server now supports a virtual switch ASIC called SoftNPU. You can creat
 
 ```rust
 // Define one switch (`scrimlet`) and two gimlets (`gc1`, `gc2`).
-node!(d, scrimlet, "helios-2.0", gb(4))
-node!(d, gc1, "helios-2.0", gb(4))
-node!(d, gc2, "helios-2.0", gb(4))
+node!(d, scrimlet, "helios-2.0", 4, gb(4))
+node!(d, gc1, "helios-2.0", 4, gb(4))
+node!(d, gc2, "helios-2.0", 4, gb(4))
 
 // Connect each gimlet to the scrimlet.
 d.softnpu_link(scrimlet, gc1, None, None)
