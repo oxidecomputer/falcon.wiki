@@ -25,7 +25,7 @@ This will attach your current console's `stdin`/`stdout` to the serial console o
 Falcon supports mounting files from the host into guest VMs. **Currently, mounts are read-only; writes from the guest back to the host are not supported.**
 
 ```rust
-let violin = d.node("violin", "helios", 2, gb(2));
+let violin = d.node("violin", "helios-2.0", 2, GB(2));
 d.mount("./cargo-bay", "/opt/cargo-bay", violin)?;
 ```
 
@@ -58,8 +58,8 @@ Both commands take a VM name by default, but also come with an `--all` switch to
 
 Falcon comes with two base images
 
-- `Helios-1.3`
-- `Debian-11.0`
+- `helios-2.0`
+- `debian-11.0`
 
 These are pre-built images that are installed by the [setup-base-images.sh](https://github.com/oxidecomputer/falcon/blob/main/setup-base-images.sh) script. If you need an entirely new base image that is not derived from either of these you can [make your own base image](#make-your-own-base-images). If you want to save the state of a VM in one of your active topologies as a new base image, you can [snapshot](#vm-snapshotting) that image.
 
@@ -110,7 +110,7 @@ In addition to creating links between nodes, you can also create a link that att
 
 ```Rust
 let mut d = Runner::new("solo");
-let violin = d.node("violin", "helios-1.3", 4, gb(4));
+let violin = d.node("violin", "helios-2.0", 4, gb(4));
 d.ext_link("igb0", violin);
 ```
 
@@ -124,7 +124,7 @@ Sidecar is a disaggregated switch. The data plane is a Tofino-based platform tha
 
 ```Rust
 let sidecar = d.node("sidecar", "sidecar-1", 8, gb(8));
-let scdriver = d.node("scdriver", "helios-1.3", 4, gb(4));
+let scdriver = d.node("scdriver", "helios-2.0", 4, gb(4));
 d.sidecar_link(sidecar, scdriver, 10);
 ```
 
