@@ -65,11 +65,6 @@ These are pre-built images that are installed by the [setup-base-images.sh](http
 
 ### Make your own base images
 
-#### Helios TL;DR;
-
-
-
-
 #### Helios
 
 The Helios base image that comes with Falcon is created using the [helios-engvm image creation machinery](https://github.com/oxidecomputer/helios-engvm/tree/main/image). The source for that image is the JSON specifications with "masaka" in the title located [here](https://github.com/oxidecomputer/helios-engvm/tree/masaka/image/templates/helios).
