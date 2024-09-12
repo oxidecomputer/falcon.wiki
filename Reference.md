@@ -65,15 +65,35 @@ These are pre-built images that are installed by the [setup-base-images.sh](http
 
 ### Make your own base images
 
+#### Helios TL;DR;
+
+
+
+
 #### Helios
 
-The helios base image that comes with Falcon is created using the [helios-engvm image creation machinery](https://github.com/oxidecomputer/helios-engvm/tree/main/image). The source for that image is the JSON specifications with "masaka" in the title located [here](https://github.com/oxidecomputer/helios-engvm/tree/masaka/image/templates/helios). There are three important things to note about this image. If you don't need Plan 9 filesystem support for mounting files from the host into guests, you don't need to worry about the first two.
+The Helios base image that comes with Falcon is created using the [helios-engvm image creation machinery](https://github.com/oxidecomputer/helios-engvm/tree/main/image). The source for that image is the JSON specifications with "masaka" in the title located [here](https://github.com/oxidecomputer/helios-engvm/tree/masaka/image/templates/helios).
 
-- The [vio9p kernel module package install](https://github.com/oxidecomputer/helios-engvm/blob/masaka/image/templates/helios/masaka-02-image.json#L28) which comes from [this illumos branch](https://github.com/rcgoodfellow/illumos-gate/tree/masaka) which adds a bit of packaging around [JMC's virtfs kernel module work](https://github.com/jclulow/illumos-gate/tree/virtfs). The way I get this to build with helios-engvm is by adding [a local onu repo](https://github.com/oxidecomputer/helios-engvm/blob/masaka/image/templates/helios/masaka-02-image.json#L25) and running a local package depo from the helios build machinery as described in the [README here](https://github.com/oxidecomputer/helios).
+You can create and upload a new Helios image for Falcon as follows.
 
-- The [p9kp](https://github.com/oxidecomputer/helios-engvm/blob/masaka/image/templates/helios/qemu-ttya-masaka.json#L15) program. This comes from a build of [the p9fs repository](https://github.com/oxidecomputer/p9fs). It is the program that allows a user to copy mounted files from the host from within the guest.
+```shell
+export VERSION=2.5 #change this to whatever version you are building
+git clone git@github.com:oxidecomputer/helios-engvm
+cd helios-engvm
+git checkout masaka
+cd image
+source falcon-env.sh
+./falcon-bits.sh
+gmake setup
+./strap.sh -f
+./image.sh
+cp /rpool/images/output/helios-propolis-ttya-falcon.raw /tmp/helios-${VERSION}_0.raw
+xz -T 0 /tmp/helios-${VERSION}_0.raw
+```
 
-- UEFI must be [set to true](https://github.com/oxidecomputer/helios-engvm/blob/masaka/image/templates/helios/qemu-ttya-masaka.json#L5) for your machine to be bootable in propolis.
+Then upload `/tmp/helios-${VERSION}_0.raw.xz` to the [falcon S3 bucket](https://us-west-2.console.aws.amazon.com/s3/buckets/oxide-falcon-assets?region=us-west-2&bucketType=general&tab=objects). And make sure you set public read access.
+
+<img width="822" alt="image" src="https://github.com/user-attachments/assets/81ac87f4-6235-4f2b-ac81-ecad8f58c835">
 
 #### Linux
 
