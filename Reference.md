@@ -80,9 +80,9 @@ cd image
 source falcon-env.sh
 ./falcon-bits.sh
 gmake setup
-./strap.sh -f
+./strap.sh -f -B
 ./image.sh
-cp /rpool/images/output/helios-propolis-ttya-falcon.raw /tmp/helios-${VERSION}_0.raw
+cp /rpool/images/$USER/output/helios-propolis-ttya-falcon.raw /tmp/helios-${VERSION}_0.raw
 xz -T 0 /tmp/helios-${VERSION}_0.raw
 ```
 
